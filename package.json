@@ -1,0 +1,22 @@
+{
+  "name": "battle-royale-3d-server",
+  "version": "1.0.0",
+  "description": "Servidor multiplayer WebSocket do Battle Royale 3D",
+  "main": "src/server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/e2e.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

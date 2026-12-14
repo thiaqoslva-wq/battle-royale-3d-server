@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battle Royale 3D — Servidor</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1220;color:#e8eef7;margin:0;padding:24px}
+.card{background:#131e33;border:1px solid #24365a;border-radius:14px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{font-size:32px;font-weight:800}.lbl{color:#93a7c4;font-size:13px}h1{margin:0 0 4px}
+.on{color:#3ddc84}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #24365a;text-align:left}</style></head>
+<body><h1>🎮 Battle Royale 3D — Servidor Multiplayer</h1>
+<p>Status: <b class="on" id="st">…</b> · atualiza sozinho a cada 3s</p>
+<div class="grid" id="cards"></div>
+<div class="card"><h3>Salas ativas</h3><div id="rooms">—</div></div>
+<script>
+async function tick(){try{const s=await(await fetch('/api/stats')).json();
+document.getElementById('st').textContent=s.status;
+const items=[['Jogadores online',s.playersOnline],['Ping médio',s.avgPingMs==null?'—':s.avgPingMs+' ms'],
+['Salas',s.rooms.length],['Partidas',s.matchesPlayed],['Eliminações',s.eliminations],
+['Uptime',Math.floor(s.uptimeSec/60)+' min'],['Conexões',s.connections],['Desconexões',s.disconnects],
+['Mensagens',s.messages],['Erros',s.errors]];
+document.getElementById('cards').innerHTML=items.map(([l,v])=>`<div class="card"><div class="num">${v}</div><div class="lbl">${l}</div></div>`).join('');
+document.getElementById('rooms').innerHTML=s.rooms.length?'<table><tr><th>Sala</th><th>Tipo</th><th>Estado</th><th>Jogadores</th></tr>'+
+s.rooms.map(r=>`<tr><td>${r.code||r.id}</td><td>${r.privateRoom?'Privada':'Pública'}</td><td>${r.state}</td><td>${r.players}/${r.maxPlayers}</td></tr>`).join('')+'</table>':'Nenhuma sala ativa.';
+}catch(e){document.getElementById('st').textContent='offline';}}
+tick();setInterval(tick,3000);
+</script></body></html>
