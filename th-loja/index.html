@@ -204,7 +204,7 @@ function applyCoupon(){discount=$("coupon").value.trim().toUpperCase()=="THIAGO1
 function openCart(){$("drawer").classList.add("open");updateCart()}
 function closeCart(){$("drawer").classList.remove("open")}
 function showCheckout(){if(!totals().n)return toast("Carrinho vazio");
- $("checkout").style.display="block";$("checkout").scrollIntoView({behavior:"smooth"})}
+ $("checkout").style.display="block";try{$("checkout").scrollIntoView({behavior:"smooth"})}catch(e){}}
 function emv(id,v){return id+String(v.length).padStart(2,"0")+v}
 function crc16(str){let crc=0xFFFF;for(let i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;
  for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}
@@ -250,7 +250,7 @@ async function finishOrder(){
  <div class="note">Depois de pagar, toca em <b>“Já paguei”</b> e avisa no WhatsApp. O Thiago confere o Pix na conta dele e confirma teu pedido. Sem confirmação automática.</div>
  <button class="cta" onclick="paid('${id}')">✅ Já paguei</button>
  <a href="https://wa.me/${PIX_KEY.replace("+","")}?text=${encodeURIComponent("Oi Thiago! Fiz o pedido "+id+" na TH LOJA, total "+brl(t.total)+". Nome: "+nome)}" target="_blank" style="display:block;text-align:center;margin-top:10px;background:#25d366;color:#06351a;font-weight:900;border-radius:13px;padding:14px;text-decoration:none">💬 Avisar o Thiago no WhatsApp</a>`;
- $("pixarea").scrollIntoView({behavior:"smooth"});
+ try{$("pixarea").scrollIntoView({behavior:"smooth"})}catch(e){};
  clearInterval(pixTimer);
  const tick=()=>{const s=Math.max(0,Math.floor((exp-Date.now())/1000));
   const el=$("pixexp");if(el)el.textContent=s>0?`⏳ Código válido por ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`:"Código expirado: gera um novo pedido."};
