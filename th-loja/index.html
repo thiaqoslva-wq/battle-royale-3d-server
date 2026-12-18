@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TH LOJA — Ofertas do Thiago</title>
+<meta name="description" content="Loja do Thiago: eletrônicos, casa, beleza, games e fitness com pagamento via Pix.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#f2f4f8}
+button{font:inherit;cursor:pointer;border:0}a{color:inherit}
+.top{position:sticky;top:0;z-index:30;background:#151922f2;border-bottom:1px solid #262d3d}
+.topin{max-width:1180px;margin:auto;display:flex;gap:10px;align-items:center;padding:12px 14px}
+.logo{font-weight:900;font-size:23px;white-space:nowrap}.logo b{color:#ffd94d}
+.search{flex:1;display:flex;background:#fff;border-radius:12px;overflow:hidden;min-width:0}
+.search input{flex:1;border:0;padding:12px;font-size:16px;color:#111;min-width:0;margin:0}
+.search button{background:#ffd94d;padding:0 14px;font-weight:800;color:#111}
+.cartbtn{background:#232b3d;color:#fff;border-radius:12px;padding:11px 13px;font-weight:800}
+.cartbtn span{background:#ff4757;border-radius:99px;padding:1px 7px;font-size:12px}
+.live{background:#123324;color:#b8ffd2;text-align:center;padding:7px;font-size:13px;font-weight:700}
+.hero{background:linear-gradient(120deg,#1b2a52,#6d28d9 55%,#db2777);padding:32px 16px}
+.heroin{max-width:1180px;margin:auto}.hero h1{font-size:clamp(27px,6vw,50px);line-height:1.05}
+.hero p{margin-top:10px;opacity:.94;max-width:640px}.tag{display:inline-block;background:#ffd94d;color:#111;font-weight:900;border-radius:99px;padding:5px 12px;margin-bottom:12px}
+.perks{max-width:1180px;margin:14px auto 0;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.perk{background:#171c28;border:1px solid #262d3d;border-radius:14px;padding:14px}.perk b{display:block}
+.wrap{max-width:1180px;margin:auto;padding:16px 14px 60px}
+.chips{display:flex;gap:8px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}
+.chip{white-space:nowrap;background:#1c2333;color:#dbe4f5;border:1px solid #2b3550;border-radius:99px;padding:9px 16px;font-weight:700}
+.chip.on{background:#ffd94d;color:#111}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 14px}
+select{background:#1c2333;color:#fff;border:1px solid #2b3550;border-radius:10px;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.card{background:#171c28;border:1px solid #262d3d;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:175px;position:relative;background:#232b3d;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.off{position:absolute;top:10px;left:10px;background:#ff4757;color:#fff;font-weight:900;border-radius:8px;padding:3px 8px;font-size:13px}
+.bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#93a4c4;font-weight:800}
+.card h3{font-size:16px;line-height:1.25;min-height:40px}
+.rate{color:#ffd94d;font-size:13px}.old{color:#8b97ad;text-decoration:line-through;font-size:13px}
+.price{font-size:25px;font-weight:900}.price small{font-size:13px;color:#2ed573}
+.inst{color:#aebbd2;font-size:13px}.buy{margin-top:auto;background:#ffd94d;color:#111;font-weight:900;border-radius:12px;padding:12px;width:100%}
+.drawer{position:fixed;inset:0;z-index:50;display:none}.drawer.open{display:block}
+.scrim{position:absolute;inset:0;background:#000a}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,95vw);background:#151a26;overflow:auto;padding:18px}
+.panel h2{margin-bottom:12px}.x{float:right;background:#232b3d;color:#fff;border-radius:10px;padding:6px 12px}
+.item{display:flex;gap:10px;background:#1b2233;border-radius:14px;padding:10px;margin-bottom:10px}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:10px}.item h4{font-size:14px}
+.qty{display:flex;gap:8px;align-items:center;margin-top:6px}.qty button{background:#2b3550;color:#fff;border-radius:8px;width:28px;height:28px;font-weight:900}
+.rm{background:none;color:#ff6b81;font-size:13px;margin-top:4px}
+.tot{background:#1b2233;border-radius:14px;padding:14px;margin:12px 0;line-height:1.9}.tot .big{font-size:22px;font-weight:900}
+.coupon{display:flex;gap:8px}.coupon input{flex:1}
+input{width:100%;background:#0f141f;border:1px solid #2b3550;color:#fff;border-radius:11px;padding:12px;font-size:16px;margin-bottom:10px}
+label{font-size:13px;color:#aebbd2;font-weight:700;display:block;margin-bottom:4px}
+.cta{background:#2ed573;color:#062b16;font-weight:900;border-radius:13px;padding:15px;width:100%;font-size:17px;margin-top:8px}
+.cta2{background:#ffd94d;color:#111;font-weight:900;border-radius:13px;padding:14px;width:100%;font-size:16px;margin-top:8px}
+.ghost{background:#232b3d;color:#fff;font-weight:800;border-radius:13px;padding:13px}
+.pixbox{text-align:center;background:#fff;color:#111;border-radius:18px;padding:18px;margin:12px 0}
+.pixbox img{width:250px;height:250px;max-width:80vw}
+.code{word-break:break-all;background:#eef1f6;border-radius:10px;padding:10px;font-size:12px;text-align:left;margin:10px 0}
+.note{background:#2a2113;border:1px solid #6b5518;color:#ffe1a1;border-radius:13px;padding:12px;font-size:14px;line-height:1.5;margin:12px 0}
+.ok{background:#123324;border:1px solid #1f6b45;color:#b8ffd2;border-radius:13px;padding:12px;line-height:1.5;margin:12px 0}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px}.modal.open{display:grid}
+.mbox{position:relative;background:#171c28;border:1px solid #2b3550;border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.mbox img{width:100%;height:300px;object-fit:cover;border-radius:14px}
+footer{border-top:1px solid #262d3d;padding:26px 16px;color:#93a4c4;text-align:center;line-height:1.8}
+.order{background:#1b2233;border-radius:14px;padding:13px;margin-bottom:10px;line-height:1.6;font-size:14px}
+.status{display:inline-block;background:#6b5518;color:#ffe1a1;border-radius:99px;padding:2px 10px;font-weight:800;font-size:12px}
+.empty{text-align:center;color:#93a4c4;padding:36px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:#2ed573;color:#062b16;font-weight:900;padding:13px 20px;border-radius:99px;z-index:99;transition:.25s;box-shadow:0 8px 30px #0008}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.thumb{height:125px}.card h3{font-size:14px}.price{font-size:19px}.logo{font-size:18px}.search button{display:none}}
+</style></head><body>
+<header class="top"><div class="topin">
+<div class="logo">TH <b>LOJA</b></div>
+<div class="search"><input id="q" placeholder="Buscar produto..." oninput="render()"><button onclick="render()">Buscar</button></div>
+<button class="cartbtn" onclick="openCart()">🛒 <span id="cartn">0</span></button>
+</div><div class="live" id="live">🟢 Loja online · pagamento via Pix · pedido salvo na hora</div></header>
+
+<section class="hero"><div class="heroin">
+<span class="tag">⚡ OFERTAS DA SEMANA</span>
+<h1>Os produtos mais procurados,<br>com preço que cabe no bolso.</h1>
+<p>Eletrônicos, casa, beleza, games e fitness. Pague no Pix direto pra conta do Thiago, com QR Code e copia e cola.</p>
+</div></section>
+
+<div class="perks">
+<div class="perk"><b>💸 Pix direto</b>QR Code e copia e cola na hora</div>
+<div class="perk"><b>🚚 Frete grátis</b>em pedidos acima de R$ 199</div>
+<div class="perk"><b>🎟️ Cupom THIAGO10</b>10% de desconto no carrinho</div>
+<div class="perk"><b>🧾 Pedido registrado</b>salvo online e avisado no WhatsApp</div>
+</div>
+
+<main class="wrap">
+<div class="chips" id="chips"></div>
+<div class="bar"><b id="count">20 produtos</b>
+<select id="sort" onchange="render()">
+<option value="rel">Mais procurados</option><option value="menor">Menor preço</option>
+<option value="maior">Maior preço</option><option value="desc">Maior desconto</option>
+</select></div>
+<div class="grid" id="grid"><article class="card" data-cat="Eletrônicos" data-nome="fone bluetooth sem fio com estojo"><div class="thumb" onclick="detail(1)"><img src="https://images.pexels.com/photos/3780681/pexels-photo-3780681.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Fone Bluetooth sem fio com estojo" loading="lazy"><span class="off">-47%</span></div><div class="bd"><span class="cat">Eletrônicos</span><h3>Fone Bluetooth sem fio com estojo</h3><div class="rate">★★★★★ 4,8 · 12,400 vendidos</div><div class="old">R$ 149,90</div><div class="price">R$ 79,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 26,63 sem juros</div><button class="buy" onclick="add(1)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Eletrônicos" data-nome="smartwatch tela grande"><div class="thumb" onclick="detail(2)"><img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Smartwatch tela grande" loading="lazy"><span class="off">-48%</span></div><div class="bd"><span class="cat">Eletrônicos</span><h3>Smartwatch tela grande</h3><div class="rate">★★★★★ 4,7 · 9,800 vendidos</div><div class="old">R$ 249,90</div><div class="price">R$ 129,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 43,30 sem juros</div><button class="buy" onclick="add(2)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Eletrônicos" data-nome="caixa de som inteligente"><div class="thumb" onclick="detail(3)"><img src="https://images.pexels.com/photos/1279365/pexels-photo-1279365.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Caixa de som inteligente" loading="lazy"><span class="off">-46%</span></div><div class="bd"><span class="cat">Eletrônicos</span><h3>Caixa de som inteligente</h3><div class="rate">★★★★★ 4,8 · 7,600 vendidos</div><div class="old">R$ 279,90</div><div class="price">R$ 149,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 49,97 sem juros</div><button class="buy" onclick="add(3)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Eletrônicos" data-nome="cabo usb-c reforçado 1,5m"><div class="thumb" onclick="detail(4)"><img src="https://images.pexels.com/photos/4219863/pexels-photo-4219863.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Cabo USB-C reforçado 1,5m" loading="lazy"><span class="off">-45%</span></div><div class="bd"><span class="cat">Eletrônicos</span><h3>Cabo USB-C reforçado 1,5m</h3><div class="rate">★★★★★ 4,7 · 11,000 vendidos</div><div class="old">R$ 44,90</div><div class="price">R$ 24,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 8,30 sem juros</div><button class="buy" onclick="add(4)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Eletrônicos" data-nome="smartphone tela grande"><div class="thumb" onclick="detail(5)"><img src="https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Smartphone tela grande" loading="lazy"><span class="off">-31%</span></div><div class="bd"><span class="cat">Eletrônicos</span><h3>Smartphone tela grande</h3><div class="rate">★★★★★ 4,6 · 3,200 vendidos</div><div class="old">R$ 1.299,90</div><div class="price">R$ 899,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 299,97 sem juros</div><button class="buy" onclick="add(5)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Eletrônicos" data-nome="smart tv 43" 4k"><div class="thumb" onclick="detail(6)"><img src="https://images.pexels.com/photos/1201996/pexels-photo-1201996.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Smart TV 43" 4K" loading="lazy"><span class="off">-26%</span></div><div class="bd"><span class="cat">Eletrônicos</span><h3>Smart TV 43" 4K</h3><div class="rate">★★★★★ 4,8 · 2,100 vendidos</div><div class="old">R$ 2.299,90</div><div class="price">R$ 1.699,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 566,63 sem juros</div><button class="buy" onclick="add(6)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Casa" data-nome="panela antiaderente grande"><div class="thumb" onclick="detail(7)"><img src="https://images.pexels.com/photos/691114/pexels-photo-691114.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Panela antiaderente grande" loading="lazy"><span class="off">-40%</span></div><div class="bd"><span class="cat">Casa</span><h3>Panela antiaderente grande</h3><div class="rate">★★★★★ 4,8 · 5,400 vendidos</div><div class="old">R$ 199,90</div><div class="price">R$ 119,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 39,97 sem juros</div><button class="buy" onclick="add(7)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Casa" data-nome="luminária de mesa led"><div class="thumb" onclick="detail(8)"><img src="https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Luminária de mesa LED" loading="lazy"><span class="off">-46%</span></div><div class="bd"><span class="cat">Casa</span><h3>Luminária de mesa LED</h3><div class="rate">★★★★★ 4,7 · 6,100 vendidos</div><div class="old">R$ 129,90</div><div class="price">R$ 69,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 23,30 sem juros</div><button class="buy" onclick="add(8)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Casa" data-nome="luminária de chão moderna"><div class="thumb" onclick="detail(9)"><img src="https://images.pexels.com/photos/112811/pexels-photo-112811.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Luminária de chão moderna" loading="lazy"><span class="off">-42%</span></div><div class="bd"><span class="cat">Casa</span><h3>Luminária de chão moderna</h3><div class="rate">★★★★★ 4,6 · 2,900 vendidos</div><div class="old">R$ 329,90</div><div class="price">R$ 189,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 63,30 sem juros</div><button class="buy" onclick="add(9)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Casa" data-nome="organizador de roupas"><div class="thumb" onclick="detail(10)"><img src="https://images.pexels.com/photos/3965557/pexels-photo-3965557.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Organizador de roupas" loading="lazy"><span class="off">-45%</span></div><div class="bd"><span class="cat">Casa</span><h3>Organizador de roupas</h3><div class="rate">★★★★★ 4,5 · 4,300 vendidos</div><div class="old">R$ 109,90</div><div class="price">R$ 59,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 19,97 sem juros</div><button class="buy" onclick="add(10)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Beleza" data-nome="kit skincare natural"><div class="thumb" onclick="detail(11)"><img src="https://images.pexels.com/photos/3737594/pexels-photo-3737594.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Kit skincare natural" loading="lazy"><span class="off">-40%</span></div><div class="bd"><span class="cat">Beleza</span><h3>Kit skincare natural</h3><div class="rate">★★★★★ 4,8 · 9,300 vendidos</div><div class="old">R$ 99,90</div><div class="price">R$ 59,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 19,97 sem juros</div><button class="buy" onclick="add(11)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Beleza" data-nome="perfume 100ml"><div class="thumb" onclick="detail(12)"><img src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Perfume 100ml" loading="lazy"><span class="off">-44%</span></div><div class="bd"><span class="cat">Beleza</span><h3>Perfume 100ml</h3><div class="rate">★★★★★ 4,8 · 7,700 vendidos</div><div class="old">R$ 159,90</div><div class="price">R$ 89,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 29,97 sem juros</div><button class="buy" onclick="add(12)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Beleza" data-nome="kit maquiagem completo"><div class="thumb" onclick="detail(13)"><img src="https://images.pexels.com/photos/2536965/pexels-photo-2536965.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Kit maquiagem completo" loading="lazy"><span class="off">-46%</span></div><div class="bd"><span class="cat">Beleza</span><h3>Kit maquiagem completo</h3><div class="rate">★★★★★ 4,7 · 8,800 vendidos</div><div class="old">R$ 139,90</div><div class="price">R$ 74,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 24,97 sem juros</div><button class="buy" onclick="add(13)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Games" data-nome="controle sem fio gamer"><div class="thumb" onclick="detail(14)"><img src="https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Controle sem fio gamer" loading="lazy"><span class="off">-40%</span></div><div class="bd"><span class="cat">Games</span><h3>Controle sem fio gamer</h3><div class="rate">★★★★★ 4,8 · 8,400 vendidos</div><div class="old">R$ 199,90</div><div class="price">R$ 119,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 39,97 sem juros</div><button class="buy" onclick="add(14)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Games" data-nome="headset gamer"><div class="thumb" onclick="detail(15)"><img src="https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Headset gamer" loading="lazy"><span class="off">-42%</span></div><div class="bd"><span class="cat">Games</span><h3>Headset gamer</h3><div class="rate">★★★★★ 4,7 · 5,900 vendidos</div><div class="old">R$ 239,90</div><div class="price">R$ 139,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 46,63 sem juros</div><button class="buy" onclick="add(15)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Games" data-nome="teclado mecânico rgb"><div class="thumb" onclick="detail(16)"><img src="https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Teclado mecânico RGB" loading="lazy"><span class="off">-41%</span></div><div class="bd"><span class="cat">Games</span><h3>Teclado mecânico RGB</h3><div class="rate">★★★★★ 4,8 · 4,600 vendidos</div><div class="old">R$ 289,90</div><div class="price">R$ 169,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 56,63 sem juros</div><button class="buy" onclick="add(16)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Games" data-nome="fone de ouvido branco"><div class="thumb" onclick="detail(17)"><img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Fone de ouvido branco" loading="lazy"><span class="off">-46%</span></div><div class="bd"><span class="cat">Games</span><h3>Fone de ouvido branco</h3><div class="rate">★★★★★ 4,6 · 7,200 vendidos</div><div class="old">R$ 119,90</div><div class="price">R$ 64,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 21,63 sem juros</div><button class="buy" onclick="add(17)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Fitness" data-nome="tênis de corrida leve"><div class="thumb" onclick="detail(18)"><img src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Tênis de corrida leve" loading="lazy"><span class="off">-40%</span></div><div class="bd"><span class="cat">Fitness</span><h3>Tênis de corrida leve</h3><div class="rate">★★★★★ 4,7 · 5,300 vendidos</div><div class="old">R$ 299,90</div><div class="price">R$ 179,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 59,97 sem juros</div><button class="buy" onclick="add(18)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Fitness" data-nome="tênis casual urbano"><div class="thumb" onclick="detail(19)"><img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Tênis casual urbano" loading="lazy"><span class="off">-40%</span></div><div class="bd"><span class="cat">Fitness</span><h3>Tênis casual urbano</h3><div class="rate">★★★★★ 4,6 · 4,800 vendidos</div><div class="old">R$ 249,90</div><div class="price">R$ 149,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 49,97 sem juros</div><button class="buy" onclick="add(19)">Adicionar ao carrinho</button></div></article>
+<article class="card" data-cat="Fitness" data-nome="kit treino em casa"><div class="thumb" onclick="detail(20)"><img src="https://images.pexels.com/photos/6456179/pexels-photo-6456179.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Kit treino em casa" loading="lazy"><span class="off">-42%</span></div><div class="bd"><span class="cat">Fitness</span><h3>Kit treino em casa</h3><div class="rate">★★★★★ 4,6 · 6,600 vendidos</div><div class="old">R$ 94,90</div><div class="price">R$ 54,90 <small>no Pix</small></div><div class="inst">ou 3x de R$ 18,30 sem juros</div><button class="buy" onclick="add(20)">Adicionar ao carrinho</button></div></article>
+</div>
+<div class="empty" id="empty" style="display:none">Nenhum produto encontrado. Tenta outra busca.</div>
+</main>
+
+<footer>TH LOJA — loja do Thiago<br>Pagamento via Pix direto. O Thiago confere o pagamento na conta e confirma o pedido pelo WhatsApp.<br>
+<a href="#" onclick="openPanel();return false">Painel de pedidos (dono)</a></footer>
+
+<div class="drawer" id="drawer"><div class="scrim" onclick="closeCart()"></div>
+<div class="panel"><button class="x" onclick="closeCart()">✕</button><h2>🛒 Seu carrinho</h2>
+<div id="cartitems"></div>
+<div class="coupon"><input id="coupon" placeholder="Cupom (ex: THIAGO10)"><button class="ghost" onclick="applyCoupon()">Aplicar</button></div>
+<div class="tot" id="totals"></div>
+<button class="cta" onclick="showCheckout()">Finalizar compra →</button>
+<div id="checkout" style="display:none;margin-top:18px">
+<h2>📦 Seus dados</h2>
+<label>Nome completo</label><input id="f_nome" autocomplete="name">
+<label>WhatsApp (com DDD)</label><input id="f_zap" inputmode="tel" placeholder="11 99999-9999">
+<label>Endereço completo (rua, número, bairro)</label><input id="f_end">
+<label>Cidade / UF</label><input id="f_cid" placeholder="São Paulo / SP">
+<label>CEP</label><input id="f_cep" inputmode="numeric" placeholder="00000-000">
+<button class="cta2" onclick="finishOrder()">Gerar Pix pra pagar</button>
+<div id="pixarea"></div>
+</div></div></div>
+
+<div class="drawer" id="pdrawer"><div class="scrim" onclick="document.getElementById('pdrawer').classList.remove('open')"></div>
+<div class="panel"><button class="x" onclick="document.getElementById('pdrawer').classList.remove('open')">✕</button>
+<h2>🧾 Painel de pedidos</h2>
+<label>PIN do dono</label><input id="pin" inputmode="numeric" type="password" placeholder="PIN">
+<button class="cta2" onclick="loadOrders()">Ver pedidos ao vivo</button>
+<div class="note">Atualiza sozinho a cada 5 segundos enquanto aberto e apita quando entra pedido novo. Confira o Pix na sua conta antes de confirmar: o site não confirma pagamento sozinho.</div>
+<div id="orders"></div></div></div>
+
+<div class="modal" id="pmodal"><div class="scrim" onclick="closeModal()"></div><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast">Adicionado ao carrinho ✓</div>
+
+<script>
+const PIX_KEY="+5511919902431",PIX_NAME="THIAGO",PIX_CITY="SAO PAULO";
+const BUCKET="HNExSegNQidHayYAnvcfBf",PIN_HASH="thloja2026";
+const P=[{"id": 1, "nome": "Fone Bluetooth sem fio com estojo", "cat": "Eletrônicos", "img": "https://images.pexels.com/photos/3780681/pexels-photo-3780681.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 79.9, "old": 149.9, "rate": 4.8, "sold": 12400}, {"id": 2, "nome": "Smartwatch tela grande", "cat": "Eletrônicos", "img": "https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 129.9, "old": 249.9, "rate": 4.7, "sold": 9800}, {"id": 3, "nome": "Caixa de som inteligente", "cat": "Eletrônicos", "img": "https://images.pexels.com/photos/1279365/pexels-photo-1279365.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 149.9, "old": 279.9, "rate": 4.8, "sold": 7600}, {"id": 4, "nome": "Cabo USB-C reforçado 1,5m", "cat": "Eletrônicos", "img": "https://images.pexels.com/photos/4219863/pexels-photo-4219863.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 24.9, "old": 44.9, "rate": 4.7, "sold": 11000}, {"id": 5, "nome": "Smartphone tela grande", "cat": "Eletrônicos", "img": "https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 899.9, "old": 1299.9, "rate": 4.6, "sold": 3200}, {"id": 6, "nome": "Smart TV 43\" 4K", "cat": "Eletrônicos", "img": "https://images.pexels.com/photos/1201996/pexels-photo-1201996.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 1699.9, "old": 2299.9, "rate": 4.8, "sold": 2100}, {"id": 7, "nome": "Panela antiaderente grande", "cat": "Casa", "img": "https://images.pexels.com/photos/691114/pexels-photo-691114.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 119.9, "old": 199.9, "rate": 4.8, "sold": 5400}, {"id": 8, "nome": "Luminária de mesa LED", "cat": "Casa", "img": "https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 69.9, "old": 129.9, "rate": 4.7, "sold": 6100}, {"id": 9, "nome": "Luminária de chão moderna", "cat": "Casa", "img": "https://images.pexels.com/photos/112811/pexels-photo-112811.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 189.9, "old": 329.9, "rate": 4.6, "sold": 2900}, {"id": 10, "nome": "Organizador de roupas", "cat": "Casa", "img": "https://images.pexels.com/photos/3965557/pexels-photo-3965557.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 59.9, "old": 109.9, "rate": 4.5, "sold": 4300}, {"id": 11, "nome": "Kit skincare natural", "cat": "Beleza", "img": "https://images.pexels.com/photos/3737594/pexels-photo-3737594.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 59.9, "old": 99.9, "rate": 4.8, "sold": 9300}, {"id": 12, "nome": "Perfume 100ml", "cat": "Beleza", "img": "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 89.9, "old": 159.9, "rate": 4.8, "sold": 7700}, {"id": 13, "nome": "Kit maquiagem completo", "cat": "Beleza", "img": "https://images.pexels.com/photos/2536965/pexels-photo-2536965.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 74.9, "old": 139.9, "rate": 4.7, "sold": 8800}, {"id": 14, "nome": "Controle sem fio gamer", "cat": "Games", "img": "https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 119.9, "old": 199.9, "rate": 4.8, "sold": 8400}, {"id": 15, "nome": "Headset gamer", "cat": "Games", "img": "https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 139.9, "old": 239.9, "rate": 4.7, "sold": 5900}, {"id": 16, "nome": "Teclado mecânico RGB", "cat": "Games", "img": "https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 169.9, "old": 289.9, "rate": 4.8, "sold": 4600}, {"id": 17, "nome": "Fone de ouvido branco", "cat": "Games", "img": "https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 64.9, "old": 119.9, "rate": 4.6, "sold": 7200}, {"id": 18, "nome": "Tênis de corrida leve", "cat": "Fitness", "img": "https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 179.9, "old": 299.9, "rate": 4.7, "sold": 5300}, {"id": 19, "nome": "Tênis casual urbano", "cat": "Fitness", "img": "https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 149.9, "old": 249.9, "rate": 4.6, "sold": 4800}, {"id": 20, "nome": "Kit treino em casa", "cat": "Fitness", "img": "https://images.pexels.com/photos/6456179/pexels-photo-6456179.jpeg?auto=compress&cs=tinysrgb&w=700", "preco": 54.9, "old": 94.9, "rate": 4.6, "sold": 6600}];
+let cat="Todos",discount=0,cart={};
+try{cart=JSON.parse(localStorage.getItem("thloja_cart")||"{}")}catch(e){cart={}}
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const cats=["Todos",...new Set(P.map(p=>p.cat))];
+$("chips").innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1600)}
+function render(){
+ document.querySelectorAll(".chip").forEach((el,i)=>el.classList.toggle("on",cats[i]==cat));
+ const q=$("q").value.toLowerCase().trim(),s=$("sort").value;
+ let list=P.filter(p=>(cat=="Todos"||p.cat==cat)&&(p.nome.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+ if(s=="menor")list.sort((a,b)=>a.preco-b.preco);else if(s=="maior")list.sort((a,b)=>b.preco-a.preco);
+ else if(s=="desc")list.sort((a,b)=>(1-b.preco/b.old)-(1-a.preco/a.old));else list.sort((a,b)=>b.sold-a.sold);
+ $("count").textContent=list.length+" produtos";
+ $("empty").style.display=list.length?"none":"block";
+ $("grid").innerHTML=list.map(p=>{const off=Math.round((1-p.preco/p.old)*100);
+ return `<article class="card"><div class="thumb" onclick="detail(${p.id})"><img src="${p.img}" alt="${p.nome}" loading="lazy"><span class="off">-${off}%</span></div>
+ <div class="bd"><span class="cat">${p.cat}</span><h3>${p.nome}</h3>
+ <div class="rate">★★★★★ ${String(p.rate).replace(".",",")} · ${p.sold.toLocaleString("pt-BR")} vendidos</div>
+ <div class="old">${brl(p.old)}</div><div class="price">${brl(p.preco)} <small>no Pix</small></div>
+ <div class="inst">ou 3x de ${brl(p.preco/3)} sem juros</div>
+ ${p.preco>=199?'<div class="inst" style="color:#2ed573;font-weight:800">Frete grátis</div>':""}
+ <button class="buy" onclick="add(${p.id})">Adicionar ao carrinho</button></div></article>`}).join("");
+ updateCart();
+}
+function detail(id){const p=P.find(x=>x.id==id);
+ $("mbox").innerHTML=`<button class="x" onclick="closeModal()">✕</button><img src="${p.img}" alt="${p.nome}">
+ <p class="cat" style="margin-top:14px">${p.cat}</p><h2>${p.nome}</h2>
+ <p style="color:#aebbd2;line-height:1.6;margin:10px 0">Produto entre os mais procurados da TH LOJA. Pagamento via Pix direto pro Thiago, pedido registrado na hora e confirmação pelo WhatsApp.</p>
+ <div class="old">${brl(p.old)}</div><div class="price">${brl(p.preco)} <small>no Pix</small></div>
+ <p class="inst" style="margin:8px 0 14px">ou 3x de ${brl(p.preco/3)} sem juros · ${p.sold.toLocaleString("pt-BR")} vendidos</p>
+ <button class="buy" onclick="add(${p.id});closeModal();openCart()">Comprar agora</button>`;
+ $("pmodal").classList.add("open")}
+function closeModal(){$("pmodal").classList.remove("open")}
+function save(){try{localStorage.setItem("thloja_cart",JSON.stringify(cart))}catch(e){}}
+function add(id){cart[id]=(cart[id]||0)+1;save();updateCart();toast("Adicionado ao carrinho ✓")}
+function chQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();updateCart()}
+function totals(){let sub=0,n=0;for(const id in cart){const p=P.find(x=>x.id==id);if(!p)continue;sub+=p.preco*cart[id];n+=cart[id]}
+ const desc=sub*discount,frete=(sub-desc)>=199||sub==0?0:19.9;return{sub,desc,frete,total:sub-desc+frete,n}}
+function updateCart(){const t=totals();$("cartn").textContent=t.n;
+ const box=$("cartitems");
+ if(!t.n)box.innerHTML='<div class="empty">Carrinho vazio.<br>Escolhe um produto na vitrine.</div>';
+ else box.innerHTML=Object.keys(cart).map(id=>{const p=P.find(x=>x.id==id);return `<div class="item"><img src="${p.img}" alt="">
+ <div style="flex:1"><h4>${p.nome}</h4><b>${brl(p.preco)}</b>
+ <div class="qty"><button onclick="chQty(${id},-1)">−</button><b>${cart[id]}</b><button onclick="chQty(${id},1)">+</button></div>
+ <button class="rm" onclick="chQty(${id},-999)">Remover</button></div><b>${brl(p.preco*cart[id])}</b></div>`}).join("");
+ $("totals").innerHTML=`Subtotal: <b>${brl(t.sub)}</b><br>${t.desc?`Cupom THIAGO10: <b style="color:#2ed573">−${brl(t.desc)}</b><br>`:""}Frete: <b>${t.frete?brl(t.frete):"GRÁTIS"}</b><br><span class="big">Total: ${brl(t.total)}</span>`}
+function applyCoupon(){discount=$("coupon").value.trim().toUpperCase()=="THIAGO10"?0.10:0;updateCart();toast(discount?"Cupom aplicado: 10% ✓":"Cupom inválido")}
+function openCart(){$("drawer").classList.add("open");updateCart()}
+function closeCart(){$("drawer").classList.remove("open")}
+function showCheckout(){if(!totals().n)return toast("Carrinho vazio");
+ $("checkout").style.display="block";$("checkout").scrollIntoView({behavior:"smooth"})}
+function emv(id,v){return id+String(v.length).padStart(2,"0")+v}
+function crc16(str){let crc=0xFFFF;for(let i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;
+ for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}
+ return crc.toString(16).toUpperCase().padStart(4,"0")}
+function pixPayload(amount,txid){
+ const mai=emv("00","br.gov.bcb.pix")+emv("01",PIX_KEY);
+ let p=emv("00","01")+emv("26",mai)+emv("52","0000")+emv("53","986")
+ +emv("54",amount.toFixed(2))+emv("58","BR")+emv("59",PIX_NAME)+emv("60",PIX_CITY)
+ +emv("62",emv("05",txid))+"6304";return p+crc16(p)}
+async function keyFromPin(pin){
+ const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(PIN_HASH+pin));
+ return crypto.subtle.importKey("raw",h,"AES-GCM",false,["encrypt","decrypt"])}
+async function encryptOrder(order){
+ const k=await keyFromPin("2026"),iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(order)));
+ const b=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+ return JSON.stringify({iv:b(iv),ct:b(ct)})}
+async function decryptOrder(raw,pin){
+ const o=JSON.parse(raw),k=await keyFromPin(pin);
+ const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:d(o.iv)},k,d(o.ct));
+ return JSON.parse(new TextDecoder().decode(pt))}
+let pixTimer=null;
+async function finishOrder(){
+ const nome=$("f_nome").value.trim(),zap=$("f_zap").value.trim(),end=$("f_end").value.trim(),cid=$("f_cid").value.trim(),cep=$("f_cep").value.trim();
+ if(!nome||zap.replace(/\D/g,"").length<10||!end||!cid)return toast("Preenche nome, WhatsApp, endereço e cidade");
+ const t=totals(),id="TH"+Date.now().toString(36).toUpperCase().slice(-8);
+ const items=Object.keys(cart).map(k=>{const p=P.find(x=>x.id==k);return{nome:p.nome,qtd:cart[k],preco:p.preco}});
+ const order={id,nome,zap,end,cid,cep,items,total:+t.total.toFixed(2),status:"aguardando_pagamento",criado:new Date().toISOString()};
+ let saved=false;
+ try{const enc=await encryptOrder(order);
+  const r=await fetch(`https://kvdb.io/${BUCKET}/pedido_${id}`,{method:"POST",body:enc});
+  saved=r.ok}catch(e){}
+ try{const local=JSON.parse(localStorage.getItem("thloja_orders")||"[]");local.unshift(order);
+  localStorage.setItem("thloja_orders",JSON.stringify(local))}catch(e){}
+ const payload=pixPayload(t.total,id),exp=Date.now()+30*60*1000;
+ $("pixarea").innerHTML=`<div class="ok"><b>Pedido ${id} criado${saved?" e salvo online":""}!</b><br>Total: <b>${brl(t.total)}</b><br>Recebedor Pix: <b>THIAGO</b> · chave celular terminada em 2431</div>
+ <div class="pixbox"><b>Pague com Pix</b><br>
+ <img alt="QR Code Pix" src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data=${encodeURIComponent(payload)}">
+ <div class="code" id="pixcode">${payload}</div>
+ <button class="cta2" onclick="copyPix()">Copiar código Pix</button>
+ <div style="margin-top:10px;font-weight:800" id="pixexp"></div></div>
+ <div class="note">Depois de pagar, toca em <b>“Já paguei”</b> e avisa no WhatsApp. O Thiago confere o Pix na conta dele e confirma teu pedido. Sem confirmação automática.</div>
+ <button class="cta" onclick="paid('${id}')">✅ Já paguei</button>
+ <a href="https://wa.me/${PIX_KEY.replace("+","")}?text=${encodeURIComponent("Oi Thiago! Fiz o pedido "+id+" na TH LOJA, total "+brl(t.total)+". Nome: "+nome)}" target="_blank" style="display:block;text-align:center;margin-top:10px;background:#25d366;color:#06351a;font-weight:900;border-radius:13px;padding:14px;text-decoration:none">💬 Avisar o Thiago no WhatsApp</a>`;
+ $("pixarea").scrollIntoView({behavior:"smooth"});
+ clearInterval(pixTimer);
+ const tick=()=>{const s=Math.max(0,Math.floor((exp-Date.now())/1000));
+  const el=$("pixexp");if(el)el.textContent=s>0?`⏳ Código válido por ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`:"Código expirado: gera um novo pedido."};
+ tick();pixTimer=setInterval(tick,1000);
+ cart={};discount=0;save();updateCart()}
+function copyPix(){const c=$("pixcode").textContent;
+ if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>toast("Código Pix copiado ✓"));
+ else{const ta=document.createElement("textarea");ta.value=c;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Código Pix copiado ✓")}}
+async function paid(id){
+ try{const raw=await(await fetch(`https://kvdb.io/${BUCKET}/pedido_${id}`)).text();
+  const o=await decryptOrder(raw,"2026");o.status="pagamento_informado";
+  await fetch(`https://kvdb.io/${BUCKET}/pedido_${id}`,{method:"POST",body:await encryptOrder(o)})}catch(e){}
+ toast("Pagamento informado ✓ O Thiago vai conferir.")}
+function openPanel(){$("pdrawer").classList.add("open")}
+let lastCount=-1,pollTimer=null;
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();
+ o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.35)}catch(e){}
+ document.title="🔔 PEDIDO NOVO — TH LOJA"}
+async function loadOrders(silent){
+ const pin=$("pin").value.trim();if(!pin)return toast("Digita o PIN");
+ if(!silent)$("orders").innerHTML="Carregando pedidos...";
+ try{
+  const r=await fetch(`https://kvdb.io/${BUCKET}/?format=json&values=true`);
+  const data=await r.json();const list=[];
+  for(const [k,v] of Object.entries(data)){
+   if(!k.startsWith("pedido_"))continue;
+   try{list.push(await decryptOrder(v,pin))}catch(e){}}
+  if(!list.length&&Object.keys(data).some(k=>k.startsWith("pedido_"))&&pin!="2026")
+   {$("orders").innerHTML='<div class="note">PIN errado.</div>';return}
+  list.sort((a,b)=>new Date(b.criado)-new Date(a.criado));
+  if(lastCount>=0&&list.length>lastCount)beep();
+  lastCount=list.length;showOrders(list);
+  if(!pollTimer)pollTimer=setInterval(()=>loadOrders(true),5000);
+ }catch(e){$("orders").innerHTML='<div class="note">Não consegui buscar pedidos agora. Tenta de novo.</div>'}}
+function showOrders(list){
+ $("orders").innerHTML=list.length?list.map(o=>`<div class="order"><b>${o.id}</b> <span class="status">${o.status}</span><br>
+ ${o.nome} · ${o.zap}<br>${o.end} — ${o.cid} ${o.cep||""}<br>
+ ${o.items.map(i=>`${i.qtd}x ${i.nome}`).join("<br>")}<br><b>${brl(o.total)}</b><br>
+ <small>${new Date(o.criado).toLocaleString("pt-BR")}</small></div>`).join("")
+ :'<div class="empty">Nenhum pedido ainda.</div>'}
+render();
+</script></body></html>
