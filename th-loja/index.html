@@ -227,17 +227,32 @@ async function decryptOrder(raw,pin){
  const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:d(o.iv)},k,d(o.ct));
  return JSON.parse(new TextDecoder().decode(pt))}
-let pixTimer=null;
+let pixTimer=null,lastOrder=null,registering=false;
+async function publishOrder(order){
+ try{const enc=await encryptOrder(order);
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch(`https://ps.pndsn.com/publish/demo/demo/0/${CHANNEL}/0/${encodeURIComponent(JSON.stringify(enc))}`,{signal:ctl.signal});
+  clearTimeout(to);return r.ok}catch(e){return false}}
+async function registerPaymentInformed(id,origem){
+ let local=[];try{local=JSON.parse(localStorage.getItem("thloja_orders")||"[]")}catch(e){}
+ let o=local.find(x=>x.id==id)||(lastOrder&&lastOrder.id==id?lastOrder:null);
+ if(!o)return null;
+ const now=new Date().toISOString();
+ o.status="pagamento_informado";o.pagamento_informado_em=now;o.atualizado_em=now;o.aviso_origem=origem;
+ const i=local.findIndex(x=>x.id==id);if(i>=0)local[i]=o;else local.unshift(o);
+ try{localStorage.setItem("thloja_orders",JSON.stringify(local))}catch(e){}
+ lastOrder=o;
+ const online=await publishOrder(o);
+ return{order:o,online}}
 async function finishOrder(){
  const nome=$("f_nome").value.trim(),zap=$("f_zap").value.trim(),end=$("f_end").value.trim(),cid=$("f_cid").value.trim(),cep=$("f_cep").value.trim();
  if(!nome||zap.replace(/\D/g,"").length<10||!end||!cid)return toast("Preenche nome, WhatsApp, endereço e cidade");
  const t=totals(),id="TH"+Date.now().toString(36).toUpperCase().slice(-8);
  const items=Object.keys(cart).map(k=>{const p=P.find(x=>x.id==k);return{nome:p.nome,qtd:cart[k],preco:p.preco}});
- const order={id,nome,zap,end,cid,cep,items,total:+t.total.toFixed(2),status:"aguardando_pagamento",criado:new Date().toISOString()};
- let saved=false;
- try{const enc=await encryptOrder(order);
-  const r=await fetch(`https://ps.pndsn.com/publish/demo/demo/0/${CHANNEL}/0/${encodeURIComponent(JSON.stringify(enc))}`);
-  saved=r.ok}catch(e){}
+ const agora=new Date().toISOString();
+ const order={id,nome,zap,end,cid,cep,items,total:+t.total.toFixed(2),status:"aguardando_pagamento",criado:agora,atualizado_em:agora};
+ lastOrder=order;
+ const saved=await publishOrder(order);
  try{const local=JSON.parse(localStorage.getItem("thloja_orders")||"[]");local.unshift(order);
   localStorage.setItem("thloja_orders",JSON.stringify(local))}catch(e){}
  const payload=pixPayload(t.total,id),exp=Date.now()+30*60*1000;
@@ -247,9 +262,9 @@ async function finishOrder(){
  <div class="code" id="pixcode">${payload}</div>
  <button class="cta2" onclick="copyPix()">Copiar código Pix</button>
  <div style="margin-top:10px;font-weight:800" id="pixexp"></div></div>
- <div class="note">Depois de pagar, toca em <b>“Já paguei”</b> e avisa no WhatsApp. O Thiago confere o Pix na conta dele e confirma teu pedido. Sem confirmação automática.</div>
+ <div class="note">Depois de pagar, toca em <b>“Avisar o Thiago no WhatsApp”</b>: o pedido é registrado na hora como <b>pagamento informado</b> (nome, valor e hora) e só depois o WhatsApp abre. Isso <b>não</b> confirma o Pix no banco — o Thiago confere no Nubank dele e confirma teu pedido.</div>
  <button class="cta" onclick="paid('${id}')">✅ Já paguei</button>
- <a href="https://wa.me/${PIX_KEY.replace("+","")}?text=${encodeURIComponent("Oi Thiago! Fiz o pedido "+id+" na TH LOJA, total "+brl(t.total)+". Nome: "+nome)}" target="_blank" style="display:block;text-align:center;margin-top:10px;background:#25d366;color:#06351a;font-weight:900;border-radius:13px;padding:14px;text-decoration:none">💬 Avisar o Thiago no WhatsApp</a>`;
+ <a href="#" onclick="return notifyWhatsApp(event,'${id}')" style="display:block;text-align:center;margin-top:10px;background:#25d366;color:#06351a;font-weight:900;border-radius:13px;padding:14px;text-decoration:none">💬 Avisar o Thiago no WhatsApp</a>`;
  try{$("pixarea").scrollIntoView({behavior:"smooth"})}catch(e){};
  clearInterval(pixTimer);
  const tick=()=>{const s=Math.max(0,Math.floor((exp-Date.now())/1000));
@@ -260,13 +275,30 @@ function copyPix(){const c=$("pixcode").textContent;
  if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>toast("Código Pix copiado ✓"));
  else{const ta=document.createElement("textarea");ta.value=c;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Código Pix copiado ✓")}}
 async function paid(id){
- try{const local=JSON.parse(localStorage.getItem("thloja_orders")||"[]");
-  const o=local.find(x=>x.id==id);if(o){o.status="pagamento_informado";
-  localStorage.setItem("thloja_orders",JSON.stringify(local));
-  await fetch(`https://ps.pndsn.com/publish/demo/demo/0/${CHANNEL}/0/${encodeURIComponent(JSON.stringify(await encryptOrder(o)))}`)}}catch(e){}
- toast("Pagamento informado ✓ O Thiago vai conferir.")}
+ const r=await registerPaymentInformed(id,"botao_ja_paguei");
+ toast(r&&r.online?"Pagamento informado registrado ✓ O Thiago vai conferir no Nubank."
+  :"Pagamento informado salvo no aparelho. Avisa o Thiago no WhatsApp.")}
+async function notifyWhatsApp(ev,id){
+ ev.preventDefault();
+ if(registering)return false;
+ registering=true;
+ const btn=ev.currentTarget,old=btn.textContent;
+ btn.textContent="⏳ Registrando pagamento informado...";btn.style.pointerEvents="none";
+ const win=window.open("","_blank");
+ let r=null;try{r=await registerPaymentInformed(id,"whatsapp")}catch(e){}
+ const o=(r&&r.order)||lastOrder||{id,nome:"",total:0};
+ const hora=new Date(o.pagamento_informado_em||Date.now())
+  .toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+ const msg=`Oi Thiago! Já paguei o pedido ${o.id} na TH LOJA, total ${brl(o.total)}. Nome: ${o.nome}. Registrei como pagamento informado às ${hora}. Confere no teu Nubank, por favor.`;
+ const url=`https://wa.me/${PIX_KEY.replace("+","")}?text=${encodeURIComponent(msg)}`;
+ btn.textContent=old;btn.style.pointerEvents="";registering=false;
+ toast(r&&r.online?"Pagamento informado registrado ✓ Abrindo WhatsApp..."
+  :"Pagamento informado salvo no aparelho. Abrindo WhatsApp...");
+ if(win){try{win.location.href=url}catch(e){window.location.href=url}}
+ else window.location.href=url;
+ return false}
 function openPanel(){$("pdrawer").classList.add("open")}
-let lastCount=-1,pollTimer=null;
+let lastCount=-1,pollTimer=null,lastSeen=null;
 function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();
  o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.35)}catch(e){}
  document.title="🔔 PEDIDO NOVO — TH LOJA"}
@@ -276,20 +308,33 @@ async function loadOrders(silent){
  try{
   const r=await fetch(`https://ps.pndsn.com/v2/history/sub-key/demo/channel/${CHANNEL}?count=100`);
   const data=await r.json();const msgs=(data&&data[0])||[];const byId={};
-  for(const m of msgs){try{const o=await decryptOrder(m,pin);byId[o.id]=o}catch(e){}}
+  for(const m of msgs){try{const o=await decryptOrder(m,pin);
+   const cur=byId[o.id];
+   const tNew=new Date(o.atualizado_em||o.pagamento_informado_em||o.criado).getTime();
+   const tCur=cur?new Date(cur.atualizado_em||cur.pagamento_informado_em||cur.criado).getTime():-1;
+   if(!cur||tNew>=tCur)byId[o.id]=o}catch(e){}}
   const list=Object.values(byId);
   if(!list.length&&msgs.length&&pin!="2026")
    {$("orders").innerHTML='<div class="note">PIN errado.</div>';return}
-  list.sort((a,b)=>new Date(b.criado)-new Date(a.criado));
-  if(lastCount>=0&&list.length>lastCount)beep();
-  lastCount=list.length;showOrders(list);
+  list.sort((a,b)=>new Date(b.atualizado_em||b.criado)-new Date(a.atualizado_em||a.criado));
+  const seen={};let novidade=false;
+  for(const o of list){seen[o.id]=o.status+"|"+(o.atualizado_em||o.criado);
+   if(lastSeen&&lastSeen[o.id]!==seen[o.id])novidade=true}
+  if(lastSeen&&novidade)beep();
+  lastSeen=seen;lastCount=list.length;showOrders(list);
   if(!pollTimer)pollTimer=setInterval(()=>loadOrders(true),5000);
  }catch(e){$("orders").innerHTML='<div class="note">Não consegui buscar pedidos agora. Tenta de novo.</div>'}}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function showOrders(list){
- $("orders").innerHTML=list.length?list.map(o=>`<div class="order"><b>${o.id}</b> <span class="status">${o.status}</span><br>
- ${o.nome} · ${o.zap}<br>${o.end} — ${o.cid} ${o.cep||""}<br>
- ${o.items.map(i=>`${i.qtd}x ${i.nome}`).join("<br>")}<br><b>${brl(o.total)}</b><br>
- <small>${new Date(o.criado).toLocaleString("pt-BR")}</small></div>`).join("")
+ $("orders").innerHTML=list.length?list.map(o=>{
+ const informado=o.status=="pagamento_informado";
+ const rotulo=informado?"💬 PAGAMENTO INFORMADO — conferir no Nubank":"⏳ aguardando pagamento";
+ const quando=o.pagamento_informado_em?new Date(o.pagamento_informado_em).toLocaleString("pt-BR"):"";
+ return `<div class="order"><b>${esc(o.id)}</b> <span class="status">${rotulo}</span><br>
+ ${esc(o.nome)} · ${esc(o.zap)}<br>${esc(o.end)} — ${esc(o.cid)} ${esc(o.cep||"")}<br>
+ ${o.items.map(i=>`${i.qtd}x ${esc(i.nome)}`).join("<br>")}<br><b>${brl(o.total)}</b><br>
+ ${informado?`<b style="color:#2ed573">Pagamento informado por ${esc(o.nome)} · ${brl(o.total)} · ${quando}</b><br><small>Status informado pelo cliente, ainda não confirmado no banco.</small><br>`:""}
+ <small>Pedido criado em ${new Date(o.criado).toLocaleString("pt-BR")}</small></div>`}).join("")
  :'<div class="empty">Nenhum pedido ainda.</div>'}
 render();
 </script></body></html>
